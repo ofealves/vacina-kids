@@ -52,6 +52,10 @@ export class DashboardPage implements OnInit {
   this.router.navigate(['/children']);
 }
 
+goToCampaigns() {
+  this.router.navigate(['/campaigns']);
+}
+
   ngOnInit() {
 
     this.totalChildren =
@@ -70,3 +74,4 @@ export class DashboardPage implements OnInit {
       this.campaignService.getCampaigns().length;
   }
 }
+

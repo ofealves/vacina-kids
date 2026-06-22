@@ -9,7 +9,8 @@ import {
   IonCard,
   IonCardHeader,
   IonCardTitle,
-  IonCardContent
+  IonCardContent,
+  IonChip
 } from '@ionic/angular/standalone';
 
 import { ActivatedRoute } from '@angular/router';
@@ -34,7 +35,8 @@ import { Vaccine } from '../../models/vaccine.model';
     IonCard,
     IonCardHeader,
     IonCardTitle,
-    IonCardContent
+    IonCardContent,
+    IonChip
   ]
 })
 export class ChildDetailsPage implements OnInit {
@@ -60,5 +62,41 @@ export class ChildDetailsPage implements OnInit {
 
     this.vaccines =
       this.vaccineService.getByChild(id);
+  }
+
+  getStatusLabel(status: string): string {
+
+    switch (status) {
+
+      case 'completed':
+        return 'Em dia';
+
+      case 'pending':
+        return 'Pendente';
+
+      case 'overdue':
+        return 'Atrasada';
+
+      default:
+        return status;
+    }
+  }
+
+  getStatusColor(status: string): string {
+
+    switch (status) {
+
+      case 'completed':
+        return 'success';
+
+      case 'pending':
+        return 'warning';
+
+      case 'overdue':
+        return 'danger';
+
+      default:
+        return 'medium';
+    }
   }
 }
