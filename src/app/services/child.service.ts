@@ -19,7 +19,14 @@ export class ChildService {
         }
     ];
 
+    getById(id: string): Child | undefined {
+        return this.children.find(
+            child => child.id === id
+        );
+    }
+
     getChildren(): Child[] {
         return this.children;
     }
 }
+

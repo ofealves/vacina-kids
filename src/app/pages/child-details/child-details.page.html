@@ -1,13 +1,50 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>child-details</ion-title>
+    <ion-title>Detalhes da Criança</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">child-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <ion-card *ngIf="child">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ child.name }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      Nascimento:
+      {{ child.birthDate }}
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-card
+    *ngFor="let vaccine of vaccines"
+  >
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ vaccine.name }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        Status:
+        {{ vaccine.status }}
+      </p>
+
+      <p>
+        Prevista:
+        {{ vaccine.dueDate }}
+      </p>
+
+    </ion-card-content>
+
+  </ion-card>
+
 </ion-content>
