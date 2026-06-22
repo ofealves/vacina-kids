@@ -2,28 +2,36 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
-  },
-  {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'dashboard',
     pathMatch: 'full',
   },
   {
     path: 'dashboard',
-    loadComponent: () => import('./pages/dashboard/dashboard.page').then( m => m.DashboardPage)
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard.page').then(
+        (m) => m.DashboardPage
+      ),
   },
   {
     path: 'children',
-    loadComponent: () => import('./pages/children/children.page').then( m => m.ChildrenPage)
+    loadComponent: () =>
+      import('./pages/children/children.page').then(
+        (m) => m.ChildrenPage
+      ),
   },
   {
-    path: 'child-details',
-    loadComponent: () => import('./pages/child-details/child-details.page').then( m => m.ChildDetailsPage)
+    path: 'child-details/:id',
+    loadComponent: () =>
+      import('./pages/child-details/child-details.page').then(
+        (m) => m.ChildDetailsPage
+      ),
   },
   {
     path: 'campaigns',
-    loadComponent: () => import('./pages/campaigns/campaigns.page').then( m => m.CampaignsPage)
+    loadComponent: () =>
+      import('./pages/campaigns/campaigns.page').then(
+        (m) => m.CampaignsPage
+      ),
   },
 ];
