@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 import {
   IonContent,
@@ -43,8 +44,13 @@ export class DashboardPage implements OnInit {
   constructor(
     private childService: ChildService,
     private vaccineService: VaccineService,
-    private campaignService: CampaignService
+    private campaignService: CampaignService,
+    private router: Router
   ) { }
+
+  goToChildren() {
+  this.router.navigate(['/children']);
+}
 
   ngOnInit() {
 
